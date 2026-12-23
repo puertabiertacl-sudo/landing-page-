@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tortas Mimí · Villarrica</title>
+<style>
+@font-face { font-family: "Caprasimo"; font-style: normal; font-weight: 400; font-display: swap; src: url("../recursos/fuentes/caprasimo-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Karla"; font-style: normal; font-weight: 400; font-display: swap; src: url("../recursos/fuentes/karla-latin.woff2") format("woff2"); }
+@font-face { font-family: "Karla"; font-style: normal; font-weight: 700; font-display: swap; src: url("../recursos/fuentes/karla-latin.woff2") format("woff2"); }
+/* Editorial Photo & Apple-inspired Polish */
+.hero{position:relative;background:#e9e1d6!important;color:var(--ink)!important;padding:0!important}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom;display:block}
+.hero .wrap{position:relative;display:block!important;max-width:none!important;min-height:max(600px,52vw);padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.hero .copy{max-width:min(500px,44vw)}
+.hero h1 img{display:block;width:min(330px,100%);height:auto}
+.hero .facts span{box-shadow:0 2px 10px -6px rgba(42,31,34,.35)}
+@media (max-width:980px){.hero-photo{position:static;height:auto;aspect-ratio:4/3;object-position:82% bottom}.hero .wrap{min-height:0;padding-block:24px 32px}.hero .copy{max-width:560px}.hero h1 img{width:min(260px,80%);margin-inline:auto}}
+.prod{border-radius:20px!important;border-color:#e9dde1!important;box-shadow:0 6px 24px -14px rgba(42,31,34,.12);transition:transform .25s ease,box-shadow .25s ease}
+.prod:hover{transform:translateY(-2px);box-shadow:0 16px 36px -18px rgba(42,31,34,.18)}
+.prod .pic{height:auto!important;aspect-ratio:4/3;padding:0!important;background:#f4ecee!important}
+.prod .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .bd{padding:22px!important}
+.prod .tp{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:4px!important}
+.prod-tag{display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#f8edf0;color:var(--brandh);margin-bottom:2px}
+.slip{border:1px solid #e6d6db!important;border-radius:22px!important;background:#fff;box-shadow:0 18px 46px -22px rgba(42,31,34,.16)}
+.fecha-es{display:block;margin-top:5px;font-size:13px;font-weight:600;color:var(--brandh)}
+/* VOICE a home baker writing to her neighbours: warm, first person, clear rules
+   IDEA the order book of a small bakery: product, size, flavour, message, date
+   PICTURE simple drawn cakes on each product, the order sheet always visible
+   COLOUR raspberry front, white page, dark cocoa ink, one flat colour behind each cake
+   TYPE Caprasimo for names, Karla for the rest
+   LAYOUT laptop: product grid left, sticky order right; phone: products then order */
+:root{color-scheme:light;--bg:#ffffff;--ink:#2a1f22;--mute:#665a5d;--line:#eadfe2;--surf:#f8f2f4;--brand:#a23a57;--brandh:#86304a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Karla",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,.prod h3{font-family:"Caprasimo",Georgia,serif;font-weight:400}
+h1{font-size:clamp(52px,8vw,108px);line-height:.9;letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:10px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.demo a{color:#f3c4d1;font-weight:600}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.mute{color:var(--mute)}
+.hero{overflow:clip}
+.hero .copy{display:grid;gap:20px}
+.vitrina{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;border-bottom:14px solid #f7d9c4;margin-inline:-6vw;padding-inline:6vw}
+.vitrina svg{display:block;width:100%;height:auto;margin-bottom:-9%}
+.hero .sub{font-size:19px;max-width:32em}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px}
+.facts span{background:#fff;color:var(--brandh);border-radius:99px;padding:7px 14px}
+.letter{background:#fff3e9;border-radius:14px 14px 14px 2px;padding:20px 22px;font-size:17px;color:var(--ink)}
+.letter b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:start}
+.cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.prod .pic{height:200px;background:var(--f,var(--surf));display:grid;place-items:center;padding:14px}
+.prod .bd{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.prod .bd .btn{margin-top:auto}
+.prod .tp{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prod .from{font-weight:700;color:var(--brandh);white-space:nowrap;font-size:16px}
+.prod .note{font-size:15px;color:var(--mute)}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:4px}
+select,input[type=text],input[type=date],textarea{font:inherit;font-size:16px;width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #a08f93;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:99px;font:inherit;font-weight:700;font-size:16px;border:1.5px solid transparent;cursor:pointer;text-decoration:none}
+.btn.pk{background:var(--brand);color:#fff}
+.btn.pk:hover{background:var(--brandh)}
+.btn.ln{border-color:var(--brand);background:#fff;color:var(--brandh)}
+.btn.ln:hover{background:var(--brand);color:#fff}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.slip{position:sticky;top:16px;border:2px solid var(--brand);border-radius:16px;padding:24px;scroll-margin-top:12px;display:grid;gap:14px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.items .nm{font-weight:700}
+.items .ob{font-size:15px;color:var(--mute);grid-column:1/-1}
+.items .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm{grid-column:1/-1;justify-self:start;background:none;border:0;color:var(--brand);font:inherit;font-weight:600;font-size:14px;cursor:pointer;padding:4px 0;min-height:32px;text-decoration:underline}
+.empty{color:var(--mute);padding:8px 0}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--ink);padding-top:12px}
+.tot b{font-size:30px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.seg label{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer;min-height:46px;margin:0}
+.seg label:has(input:checked){border-color:var(--brand)}
+.seg input{accent-color:var(--brand);width:18px;height:18px}
+.err{color:#a33a1f;font-weight:600;font-size:15px;min-height:22px}
+.prev{white-space:pre-wrap;background:#d9fdd3;color:#111;border-radius:8px;padding:12px;font-size:14px;max-height:220px;overflow:auto}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rules div{display:grid;gap:6px;align-content:start}
+.rules p{color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:6px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.irped{display:none}
+@media (max-width:980px){body{padding-bottom:76px}.irped{position:fixed;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--brandh);color:#fff;font-weight:700;font-size:18px;text-decoration:none;font-variant-numeric:tabular-nums;transition:transform .25s,visibility .25s}.irped.fuera{transform:translateY(100%);visibility:hidden}.toast{bottom:84px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.slip{position:static}}
+@media (max-width:700px){.cat,.rules{grid-template-columns:minmax(0,1fr)}.vitrina{grid-template-columns:repeat(3,1fr)}.vitrina svg:nth-child(n+4){display:none}}
+</style>
+<meta name="robots" content="noindex"><style>.in-frame .demo{display:none!important}</style><script>if(window.self!==window.top)document.documentElement.classList.add("in-frame")</script>
+</head>
+<body>
+
+<header class="hero">
+  <img class="hero-photo" src="../recursos/img/mimi/portada.jpg" width="1344" height="756" alt="Torta mil hojas con manjar, alfajores y frambuesas sobre una mesa con mantel de lino">
+  <div class="wrap">
+    <div class="copy">
+      <h1><img src="../recursos/img/mimi/logo.webp" width="670" height="504" alt="Tortas Mimí"></h1>
+      <p class="sub">Tortas y dulces por encargo, hechos en casa en Villarrica. Elige, personaliza y envíame tu pedido: te respondo el mismo día.</p>
+      <div class="facts"><span>48 horas de anticipación</span><span>Retiro en Villarrica o despacho</span><span>Abono del 50% para confirmar</span></div>
+      <p class="letter" style="font-size:15.5px">Hola, soy Mimí. Horneo un pedido a la vez, por eso pido <b>48 horas</b>. Si buscas algo especial, escríbelo en la nota.</p>
+      <a class="tn-ir" href="#quienes">Quién hornea, reseñas y dónde retirar</a>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+    <section aria-labelledby="t-cat">
+      <h2 id="t-cat" style="margin-bottom:20px">Elige y personaliza</h2>
+      <div class="cat" id="cat"></div>
+    </section>
+    <aside class="slip" id="encargo" aria-labelledby="t-ped">
+      <h2 id="t-ped">Tu encargo</h2>
+      <ul class="items" id="items"></ul>
+      <div class="tot"><span>Total</span><b id="tot">$0</b></div>
+      <div><label for="fecha">Fecha de entrega</label><input type="date" id="fecha"><span class="fecha-es" id="fecha-es"></span></div>
+      <div class="seg" role="radiogroup" aria-label="Entrega">
+        <label><input type="radio" name="ent" value="Retiro en Villarrica" checked> Retiro</label>
+        <label><input type="radio" name="ent" value="Despacho" id="desp"> Despacho</label>
+      </div>
+      <div id="dirw" hidden><label for="dir">Dirección de despacho</label><input type="text" id="dir" placeholder="Calle, número y comuna"></div>
+      <div><label for="nom">Tu nombre</label><input type="text" id="nom" autocomplete="name"></div>
+      <div><label for="nota">Nota</label><textarea id="nota" placeholder="Ej: es sorpresa, llamar antes de llegar"></textarea></div>
+      <div class="err" id="err" aria-live="polite"></div>
+      <a class="btn pk" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+      <details><summary style="cursor:pointer;font-weight:600;min-height:44px;padding-top:10px">Ver el mensaje que me llega</summary><div class="prev" id="prev"></div></details>
+    </aside>
+  </div>
+</main>
+
+<section class="band" style="padding-top:0" aria-labelledby="t-pol">
+  <div class="wrap">
+    <h2 id="t-pol" style="margin-bottom:20px">Antes de encargar</h2>
+    <div class="rules">
+      <div><h3>Confirmación</h3><p>Te respondo el mismo día. El pedido queda confirmado con el abono del 50% por transferencia.</p></div>
+      <div><h3>Cambios y anulaciones</h3><p>Hasta 48 horas antes de la entrega. Después, el abono no se devuelve porque los ingredientes ya están comprados.</p></div>
+      <div><h3>Alergias</h3><p>Uso harina, lácteos, huevo y nueces. Indícame cualquier alergia en las observaciones.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TU NEGOCIO -->
+<style>
+:root{--tn-e:var(--brand);--tn-r:99px;--tn-b:#fff;--tn-bt:var(--brandh);--tn-f:var(--brand);--tn-t:#fff}
+.tn{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.tn .wrap{max-width:var(--tn-w,1180px)}
+.tn h2{font-size:clamp(32px,4.2vw,54px);line-height:1.05}
+.tn-q .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(28px,6vw,88px);align-items:start}
+.tn-q p{font-size:clamp(19px,1.9vw,24px);line-height:1.45;text-wrap:pretty}
+.tn-q p+p{margin-top:.8em}
+.tn-n{margin-top:8px;font-size:16px;opacity:.85}
+.tn-l{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 44px}
+.tn-l p{font-size:19px;line-height:1.45;text-wrap:pretty}
+.tn-l b{display:block;margin-top:8px}
+.tn-e{display:flex;gap:3px;margin-bottom:10px}
+.tn-e svg{width:21px;height:21px;fill:none;stroke:var(--tn-e);stroke-width:1.7}
+.tn-e .ll{fill:var(--tn-e)}
+.tn-a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;margin-top:22px;border-radius:var(--tn-r);font-weight:700;font-size:17px;text-decoration:none;background:var(--tn-b);color:var(--tn-bt)}
+.tn-d{background:var(--tn-f);color:var(--tn-t)}
+.tn-d .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,96px)}
+.tn-d address{font-style:normal;font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.3;margin-top:18px}
+.tn-d .tn-n{font-size:17px;opacity:1}
+.tn-h{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+.tn-h th,.tn-h td{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);text-align:left;font-weight:400}
+.tn-h td{text-align:right}
+.tn-h .hoy>*{font-weight:700}
+.tn-ir{justify-self:start;color:inherit;font-weight:700;font-size:17px;text-underline-offset:.25em;padding:10px 0}
+.tn a:focus-visible,.tn-ir:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.tn[hidden]{display:none}
+@media (max-width:760px){.tn-q .wrap,.tn-d .wrap{grid-template-columns:minmax(0,1fr)}}
+.tn-q{background:#fff3e9}
+</style>
+<section class="tn tn-q" id="quienes" aria-labelledby="tn-qt"><div class="wrap"><h2 id="tn-qt"></h2><div id="tn-qp"></div></div></section>
+<section class="tn tn-r" id="resenas" aria-labelledby="tn-rt"><div class="wrap"><h2 id="tn-rt">Lo que dicen en Google</h2><p class="tn-n" id="tn-rn">Reseñas de ejemplo: en tu página van las reales.</p><ul class="tn-l" id="tn-rl"></ul><a class="tn-ir" id="tn-ra" target="_blank" rel="noopener" hidden>Ver todas en Google</a></div></section>
+<section class="tn tn-d" id="donde"><div class="wrap">
+  <div><h2>Dónde retirar</h2><address id="tn-dir"></address><p class="tn-n" id="tn-dn"></p><a class="tn-a" id="tn-map" target="_blank" rel="noopener"></a></div>
+  <div><h2>Retiros y despachos</h2><table class="tn-h" id="tn-h"></table></div>
+</div></section>
+<script>
+/* ===== DATOS DEL NEGOCIO: cambiar por cliente =====
+   Reseñas: solo reales y copiadas de Google, [nombre, estrellas, texto]. Sin reseñas, dejar [] y la sección no aparece.
+   resenasLink: enlace de "Compartir" en la ficha de Google. mapa: enlace de Google Maps; vacío, se busca la dirección. */
+const NEGOCIO = {
+  demo: true, /* false al entregar: quita el aviso de reseñas de ejemplo */
+  titulo: 'Quién hornea',
+  presentacion: ['Aprendí a hacer mil hojas con mi abuela y hoy las hago por encargo para cumpleaños, bautizos y matrimonios.', 'Cada torta se arma el día antes de la entrega. No trabajo con masas congeladas.'],
+  resenas: [
+    ['Andrea P.', 5, 'La mil hojas llegó perfecta y alcanzó para todos. La pedí un martes y el sábado estaba lista.'],
+    ['Luis C.', 5, 'Le expliqué la idea por WhatsApp y quedó igual. El dibujo fue lo que más le gustó a mi hija.'],
+    ['Paula R.', 4, 'Muy rica la tres leches. Hay que pedir con tiempo.']
+  ],
+  resenasLink: '',
+  direccion: 'Centro de Villarrica', nota: 'Te envío la dirección exacta cuando confirmamos tu encargo.',
+  botonMapa: 'Ver la zona en Google Maps', mapa: '', buscar: 'Centro de Villarrica, Chile',
+  horario: ['10:00 a 19:00', '10:00 a 19:00', '10:00 a 19:00', '10:00 a 19:00', '10:00 a 19:00', '10:00 a 19:00', ''] /* lunes a domingo; vacío es cerrado */
+};
+{
+  /* Pinta el negocio. Todo entra como texto, nunca como HTML. */
+  const N = NEGOCIO, g = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const NS = 'http://www.w3.org/2000/svg', link = (a, u) => { a.hidden = !/^https:\/\//i.test(u || ''); if (!a.hidden) a.href = u; };
+  g('tn-qt').textContent = N.titulo; g('tn-qp').replaceChildren(...N.presentacion.map((t) => el('p', null, t))); g('quienes').hidden = !N.presentacion.length;
+  const estrellas = (n) => { const d = el('div', 'tn-e'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', n + ' de 5 estrellas'); for (let i = 0; i < 5; i++) { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); if (i < n) s.setAttribute('class', 'll'); p.setAttribute('d', 'M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'); s.appendChild(p); d.appendChild(s); } return d; };
+  g('resenas').hidden = !N.resenas.length; g('tn-rn').hidden = !N.demo; link(g('tn-ra'), N.resenasLink);
+  g('tn-rl').replaceChildren(...N.resenas.map(([n, e, t]) => { const l = el('li'); l.append(estrellas(e), el('p', null, t), el('b', null, n)); return l; }));
+  g('tn-dir').textContent = N.direccion; g('tn-dn').textContent = N.nota || ''; g('tn-dn').hidden = !N.nota;
+  g('tn-map').textContent = N.botonMapa; link(g('tn-map'), N.mapa || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(N.buscar));
+  const hoy = (new Date().getDay() + 6) % 7;
+  g('tn-h').replaceChildren(...['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => { const r = el('tr', i === hoy ? 'hoy' : null), t = el('th', null, d); t.scope = 'row'; r.append(t, el('td', null, N.horario[i] || 'Cerrado')); return r; }));
+}
+</script>
+<!-- FIN TU NEGOCIO -->
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><span>Tortas Mimí, Villarrica. Pedidos de lunes a sábado.</span></div></footer>
+<div class="demo"><span>Sitio de muestra de Puerta Abierta. Negocio, precios y reseñas ficticios.</span><a href="../index.html#packs">Volver a Puerta Abierta</a></div>
+<a class="irped" id="irped" href="#encargo"><span>Ver tu encargo</span><span id="irped-t"></span></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const PRODS = [
+    {id: 'milhojas', photo: '../recursos/img/mimi/mil-hojas.jpg', tag: 'Clásica', ph: 'Ej: escribir Feliz cumpleaños Sofía', n: 'Torta mil hojas manjar', k: 'torta', note: 'La que más sale. Hojas horneadas el día antes.', c: ['#f3e1c7', '#8d4a33'], sizes: [['10 personas', 18000], ['15 personas', 24000], ['20 personas', 30000], ['30 personas', 42000]], fl: ['Manjar', 'Manjar nuez', 'Manjar frambuesa']},
+    {id: 'choco', photo: '../recursos/img/mimi/chocolate.jpg', tag: 'Torta', ph: 'Ej: decoración sencilla, sin nueces', n: 'Torta de chocolate', k: 'torta', note: 'Bizcocho húmedo con cacao amargo.', c: ['#4a2418', '#a0583e'], sizes: [['10 personas', 20000], ['15 personas', 26000], ['20 personas', 33000], ['30 personas', 46000]], fl: ['Trufa', 'Frambuesa', 'Manjar']},
+    {id: 'tresleches', tag: 'Favorita', photo: '../recursos/img/mimi/tres-leches.jpg', ph: 'Ej: escribir Feliz cumple, Cami', n: 'Torta tres leches', k: 'torta', note: 'Húmeda, con merengue suave.', c: ['#fff4e3', '#e7c79a'], sizes: [['10 personas', 17000], ['15 personas', 23000], ['20 personas', 29000]], fl: ['Clásica', 'Con frutillas']},
+    {id: 'kuchen', photo: '../recursos/img/mimi/kuchen.jpg', tag: 'Horneado', ph: 'Ej: sin nueces o poco azúcar', n: 'Kuchen de frambuesa', k: 'kuchen', note: 'Frambuesas de la zona, cuando hay.', c: ['#d7263d', '#e9c88e'], sizes: [['Mediano (8 porciones)', 12000], ['Grande (12 porciones)', 16000]], fl: null},
+    {id: 'cupcakes', photo: '../recursos/img/mimi/cupcakes.jpg', tag: 'Caja', ph: 'Ej: colores pastel, temática fútbol', n: 'Cupcakes decorados', k: 'cup', note: 'Decorados con el tema de tu fiesta.', c: ['#ffc2d4', '#a0583e'], sizes: [['Caja de 6', 9000], ['Caja de 12', 16000]], fl: ['Vainilla', 'Chocolate', 'Mixtos']},
+    {id: 'alfajores', photo: '../recursos/img/mimi/alfajores.jpg', tag: 'Bocados', ph: 'Ej: mitad con coco, mitad sin coco', n: 'Alfajores de maicena', k: 'alf', note: 'Con coco rallado en el borde.', c: ['#f6e7cf', '#f6e7cf'], sizes: [['Caja de 12', 7000], ['Caja de 24', 13000]], fl: null}
+  ];
+  const $ = (id) => document.getElementById(id);
+  const clp = (n) => '$' + n.toLocaleString('es-CL');
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const pic = (c, k) => {
+    const top = k === 'cup' ? '<path d="M70 70h60l-8 40H78z" fill="' + c[1] + '"/><path d="M66 70c0-22 16-34 34-34s34 12 34 34z" fill="' + c[0] + '"/><circle cx="100" cy="32" r="7" fill="#d7263d"/>' :
+      k === 'alf' ? '<ellipse cx="100" cy="92" rx="54" ry="14" fill="' + c[1] + '"/><rect x="46" y="72" width="108" height="20" fill="' + c[1] + '"/><ellipse cx="100" cy="72" rx="54" ry="14" fill="' + c[0] + '"/><rect x="46" y="66" width="108" height="8" fill="#7a3e2b"/><ellipse cx="100" cy="64" rx="54" ry="14" fill="' + c[0] + '"/>' :
+      k === 'kuchen' ? '<path d="M36 74h128l-10 30H46z" fill="' + c[1] + '"/><ellipse cx="100" cy="74" rx="64" ry="14" fill="' + c[0] + '"/><g fill="#8e1330">' + [60, 80, 100, 120, 140, 70, 90, 110, 130].map((x, i) => '<circle cx="' + x + '" cy="' + (i < 5 ? 72 : 78) + '" r="4"/>').join('') + '</g>' :
+      '<rect x="44" y="58" width="112" height="46" rx="6" fill="' + c[0] + '"/><rect x="44" y="72" width="112" height="5" fill="' + c[1] + '"/><rect x="44" y="86" width="112" height="5" fill="' + c[1] + '"/><path d="M44 58q14 10 28 0t28 0 28 0 28 0v-6H44z" fill="' + c[1] + '"/><circle cx="80" cy="48" r="7" fill="#d7263d"/><circle cx="100" cy="45" r="8" fill="#d7263d"/><circle cx="120" cy="48" r="7" fill="#d7263d"/><path d="M100 37q3-6 8-6" stroke="#2e7d4f" stroke-width="3" fill="none"/>';
+    return '<svg viewBox="0 0 200 124" width="100%" height="100%" aria-hidden="true"><ellipse cx="100" cy="112" rx="74" ry="7" fill="#3b1f16" opacity=".12"/><ellipse cx="100" cy="106" rx="72" ry="9" fill="#fff" stroke="#e9cfd6"/>' + top + '</svg>';
+  };
+
+  const FONDO = {milhojas: '#f6c453', choco: '#f4b7c6', tresleches: '#e2687f', kuchen: '#bfe0cf', cupcakes: '#8fc4e8', alfajores: '#c98a5e'};
+  $('cat').innerHTML = PRODS.map((p) => '<article class="prod' + (p.photo ? ' has-photo' : '') + '">' + (p.photo ? '<div class="pic"><img src="' + p.photo + '" alt="' + p.n + '" width="900" height="675" loading="lazy"></div>' : '') + '<div class="bd"><span class="prod-tag">' + (p.tag || 'Repostería') + '</span><div class="tp"><h3>' + p.n + '</h3><span class="from">desde ' + clp(p.sizes[0][1]) + '</span></div><p class="note">' + p.note + '</p>' +
+    '<div><label for="s-' + p.id + '">Tamaño</label><select id="s-' + p.id + '">' + p.sizes.map((s, i) => '<option value="' + i + '">' + s[0] + ', ' + clp(s[1]) + '</option>').join('') + '</select></div>' +
+    (p.fl ? '<div><label for="f-' + p.id + '">Sabor</label><select id="f-' + p.id + '">' + p.fl.map((f) => '<option>' + f + '</option>').join('') + '</select></div>' : '') +
+    '<div><label for="o-' + p.id + '">Observaciones</label><input type="text" id="o-' + p.id + '" placeholder="' + (p.ph || 'Indica algún detalle') + '"></div>' +
+    '<button class="btn ln" type="button" data-add="' + p.id + '">Agregar al pedido</button></div></article>').join('');
+
+  const d = new Date(); d.setDate(d.getDate() + 2);
+  const iso = (x) => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  $('fecha').min = iso(d);
+
+  let cart = [
+    {n: 'Torta mil hojas manjar', size: '15 personas', fl: 'Manjar frambuesa', ob: 'Escribir "Feliz cumpleaños Sofía"', p: 24000},
+    {n: 'Cupcakes decorados', size: 'Caja de 6', fl: 'Mixtos', ob: '', p: 9000}
+  ];
+  let msg = '';
+
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); };
+  const fmtFecha = (v) => { if (!v) return ''; const [y, m, dd] = v.split('-').map(Number); return new Date(y, m - 1, dd).toLocaleDateString('es-CL', {weekday: 'long', day: 'numeric', month: 'long'}); };
+
+  const render = () => {
+    $('items').innerHTML = cart.length ? cart.map((it, i) => '<li><span class="nm">' + esc(it.n) + '</span><span class="pr">' + clp(it.p) + '</span><span class="ob">' + esc(it.size) + (it.fl ? ', ' + esc(it.fl) : '') + (it.ob ? '. ' + esc(it.ob) : '') + '</span><button class="rm" type="button" data-rm="' + i + '">Quitar</button></li>').join('') : '<li class="empty">Aún no agregas productos.</li>';
+    const total = cart.reduce((s, it) => s + it.p, 0);
+    $('tot').textContent = $('irped-t').textContent = clp(total);
+    const ent = document.querySelector('input[name=ent]:checked').value;
+    $('dirw').hidden = ent !== 'Despacho';
+    const L = ['Hola Tortas Mimí, quiero hacer un pedido:', ''];
+    cart.forEach((it) => L.push('- ' + it.n + ' (' + it.size + (it.fl ? ', ' + it.fl : '') + ')' + (it.ob ? ': ' + it.ob : '') + ' ' + clp(it.p)));
+    L.push('', 'Total: ' + clp(total));
+    L.push('Entrega: ' + (fmtFecha($('fecha').value) || '(sin fecha)') + ', ' + (ent.charAt(0).toLowerCase() + ent.slice(1)) + (ent === 'Despacho' && $('dir').value.trim() ? ' a ' + $('dir').value.trim() : ''));
+    if ($('nom').value.trim()) L.push('Nombre: ' + $('nom').value.trim());
+    if ($('nota').value.trim()) L.push('Nota: ' + $('nota').value.trim());
+    if ($('fecha-es')) { const fTxt = fmtFecha($('fecha').value); $('fecha-es').textContent = fTxt ? fTxt.charAt(0).toUpperCase() + fTxt.slice(1) : 'Mínimo 48 horas de anticipación'; }
+    msg = L.join('\n');
+    $('prev').textContent = msg;
+    $('send').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  };
+
+  document.addEventListener('click', (e) => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const p = PRODS.find((x) => x.id === add.dataset.add);
+      const s = p.sizes[Number($('s-' + p.id).value)];
+      cart.push({n: p.n, size: s[0], fl: p.fl ? $('f-' + p.id).value : '', ob: $('o-' + p.id).value.trim(), p: s[1]});
+      $('o-' + p.id).value = '';
+      render();
+      toast('Agregado: ' + p.n);
+    }
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { cart.splice(Number(rm.dataset.rm), 1); render(); }
+  });
+  ['fecha', 'nom', 'nota', 'dir'].forEach((id) => $(id).addEventListener('input', render));
+  document.querySelectorAll('input[name=ent]').forEach((r) => r.addEventListener('change', render));
+
+  $('send').addEventListener('click', (e) => {
+    const errs = [];
+    if (!cart.length) errs.push('agrega al menos un producto');
+    if (!$('fecha').value) errs.push('elige la fecha de entrega');
+    else if ($('fecha').value < $('fecha').min) errs.push('la fecha debe ser con 48 horas de anticipación');
+    if (document.querySelector('input[name=ent]:checked').value === 'Despacho' && !$('dir').value.trim()) errs.push('indica la dirección de despacho');
+    if (errs.length) { e.preventDefault(); $('err').textContent = 'Falta: ' + errs.join(', ') + '.'; return; }
+    $('err').textContent = '';
+  });
+  render();
+  /* barra del celular: se esconde al llegar al pedido */
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => $('irped').classList.toggle('fuera', e[0].isIntersecting)).observe(document.querySelector('#encargo'));
+}
+</script>
+</body>
+</html>

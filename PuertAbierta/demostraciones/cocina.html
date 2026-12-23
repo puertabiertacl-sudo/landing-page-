@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sánguches Don Tito · Talca</title>
+<style>
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 400; font-display: swap; src: url("../recursos/fuentes/rubik-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-style: normal; font-weight: 900; font-display: swap; src: url("../recursos/fuentes/rubik-latin.woff2") format("woff2"); }
+.pad{border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:0 16px 40px -20px rgba(0,0,0,.16)}
+.tn-l li{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+/* VOICE a busy sandwich shop: short, practical, nothing in the way at rush hour
+   IDEA the printed menu on the counter and the kitchen ticket rail
+   PICTURE the order building on the right as a real 80 mm ticket; the menu as a classic list with dotted leaders
+   COLOUR white, warm charcoal ink, mustard as the brand mark, tomato red for actions
+   TYPE Rubik only
+   LAYOUT laptop: menu left, order right; phone: menu, then order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#23201c,#efece6);--mute:light-dark(#5f5a52,#aaa49a);--line:light-dark(#e4e0d8,#2e2c29);--surf:light-dark(#f6f4ef,#1d1c1a);--mus:#e9b20e;--tom:light-dark(#b8361f,#ff7a5c);--tombg:#b8361f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Rubik",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(44px,6.2vw,86px);font-weight:900;line-height:.98;letter-spacing:-.035em}
+h2{font-size:26px;font-weight:900}
+h3{font-size:16px}
+p{margin:0}
+.demo{background:#23201c;color:#fff;font-size:14px;padding:10px max(4vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.demo a{color:var(--mus);font-weight:600}
+.top{background:var(--mus);color:#23201c;padding:clamp(24px,4vw,52px) max(4vw,16px) clamp(22px,3vw,40px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px}
+.top .wrap{align-items:center}
+.top .dat{flex-basis:100%}
+.top .dat{display:grid;gap:2px;font-weight:600;font-size:18px}
+.pan{width:min(380px,82vw);height:auto;display:block}
+@media (max-width:700px){.pan{width:210px}}
+.wrap{max-width:1300px;margin:0 auto}
+main{padding:24px max(4vw,16px) 48px}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--tom);outline-offset:2px}
+.mode-intro{color:var(--mute);margin-bottom:20px;max-width:62em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:32px;align-items:start}
+.grid.full{grid-template-columns:minmax(0,1fr)}
+.cat h3{margin:38px 0 4px;font-size:clamp(26px,3vw,36px);font-weight:900;letter-spacing:-.03em;border-bottom:4px solid var(--ink);padding-bottom:8px}
+.cat h3:first-child{margin-top:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.tile{display:grid;grid-template-columns:auto minmax(12px,1fr) auto;grid-template-rows:auto auto;align-content:start;align-items:baseline;gap:2px 8px;text-align:left;min-height:68px;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;border-radius:0}
+.tile::after{content:"";grid-column:2;grid-row:1;border-bottom:2px dotted var(--line);align-self:end;margin-bottom:4px}
+.tile:hover{background:var(--surf)}
+.tile b{font-weight:600;font-size:18px;grid-column:1}
+.tile span{grid-column:3;grid-row:1;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tile small{grid-column:1/-1;color:var(--mute);font-size:15px}
+.tile:disabled{cursor:not-allowed;color:var(--mute)}
+.tile:disabled b{text-decoration:line-through}
+.tile:disabled span{color:var(--tom)}
+.pad{position:sticky;top:12px;background:var(--surf);border:3px solid var(--ink);border-radius:14px;padding:20px;display:grid;gap:14px;scroll-margin-top:10px}
+#pad-extra{display:grid;gap:12px}
+.lines{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ln{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
+.ln .nm{font-weight:600}
+.ln .lt{font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.ln .ctrl{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.ln .ctrl input{grid-column:1/-1}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line);background:var(--surf);color:var(--ink);font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.qty output{min-width:24px;text-align:center;font-weight:700}
+select,input[type=text],input[type=time],input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);border-radius:6px;background:var(--bg);color:var(--ink)}
+label.l{font-weight:600;font-size:14px;display:block;margin-bottom:4px}
+.empty{padding:18px;border:1px dashed var(--line);border-radius:6px;text-align:center;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px}
+.tot b{font-size:36px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;border-radius:6px;font:inherit;font-weight:600;font-size:16px;border:1px solid transparent;cursor:pointer;text-decoration:none;text-align:center}
+.btn.go{background:var(--tombg);color:#fff}
+.btn.go:hover{background:#962c19}
+.btn.wa{background:var(--tombg);color:#fff;width:100%;font-size:17px}
+.btn.wa:hover{background:#962c19}
+.btn.ln2{border-color:var(--ink);background:transparent;color:var(--ink)}
+.err{color:var(--tom);font-weight:600;font-size:14px;min-height:20px}
+.prev{white-space:pre-wrap;background:#d9fdd3;color:#111;border-radius:6px;padding:12px;font-size:14px}
+.hint{font-size:14px;color:var(--mute)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:42px;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:6px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+.irped{display:none}
+@media (max-width:980px){body{padding-bottom:76px}.irped{position:fixed;z-index:4;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:#b8361f;color:#fff;font-weight:700;font-size:18px;text-decoration:none;font-variant-numeric:tabular-nums;transition:transform .25s,visibility .25s}.irped.fuera{transform:translateY(100%);visibility:hidden}.toast{bottom:84px}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.pad{position:static}}
+@media (max-width:640px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.hero-full{position:relative;background:#17100c!important;color:#fff!important;padding:0!important;overflow:clip}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.hero-full::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#17100cf0 0,#17100cc4 34%,#17100c00 62%)}
+.hero-full .wrap{position:relative;z-index:2;display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start!important;min-height:clamp(560px,52vw,720px);padding:clamp(28px,4vw,56px) max(5vw,16px)!important}
+.hero-copy{display:grid;gap:18px;justify-items:start;max-width:min(470px,44vw)}
+.hero-logo{display:block;height:auto;max-width:100%}
+.hero-logo.placa{background:#fff;border-radius:20px;padding:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+@media (max-width:860px){.hero-bg{position:static;height:auto;aspect-ratio:4/3;object-position:74% center}.hero-full::before{display:none}.hero-full .wrap{min-height:0;padding-block:24px 32px!important}.hero-copy{max-width:560px}.hero-logo{max-width:170px}}
+.top .hero-copy .dat{display:grid;gap:4px;flex-basis:auto}
+.hero-full .tn-ir{color:var(--mus)}
+</style>
+<meta name="robots" content="noindex"><style>.in-frame .demo{display:none!important}</style><script>if(window.self!==window.top)document.documentElement.classList.add("in-frame")</script>
+</head>
+<body>
+<header class="top hero-full">
+  <img class="hero-bg" src="../recursos/img/demos/dontito-portada.jpg" width="1344" height="756" alt="Lomito italiano en marraqueta con palta, tomate, mayonesa y papas fritas">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><img class="hero-logo" src="../recursos/img/demos/dontito-logo.webp" width="520" height="520" style="width:250px" alt="Sánguches Don Tito"></h1>
+      <p class="dat"><span>Centro de Talca · Lunes a sábado, 12:00 a 22:00</span><a class="tn-ir" href="#quienes">Quiénes somos, reseñas y cómo llegar</a></p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <p class="mode-intro" id="intro"></p>
+    <div class="grid" id="grid">
+      <section class="cat" id="menu" aria-label="Carta"></section>
+      <aside class="pad" id="pad" aria-label="Pedido">
+        <h2 id="pad-t"></h2>
+        <ul class="lines" id="lines"></ul>
+        <div class="tot"><span>Total</span><b id="tot">$0</b></div>
+        <div id="pad-extra"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<!-- TU NEGOCIO -->
+<style>
+:root{--tn-w:1300px;--tn-e:var(--ink);--tn-r:6px;--tn-b:#23201c;--tn-bt:#fff;--tn-f:var(--mus);--tn-t:#23201c}
+.tn{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.tn .wrap{max-width:var(--tn-w,1180px)}
+.tn h2{font-size:clamp(32px,4.2vw,54px);line-height:1.05}
+.tn-q .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px clamp(28px,6vw,88px);align-items:start}
+.tn-q p{font-size:clamp(19px,1.9vw,24px);line-height:1.45;text-wrap:pretty}
+.tn-q p+p{margin-top:.8em}
+.tn-n{margin-top:8px;font-size:16px;opacity:.85}
+.tn-l{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 44px}
+.tn-l p{font-size:19px;line-height:1.45;text-wrap:pretty}
+.tn-l b{display:block;margin-top:8px}
+.tn-e{display:flex;gap:3px;margin-bottom:10px}
+.tn-e svg{width:21px;height:21px;fill:none;stroke:var(--tn-e);stroke-width:1.7}
+.tn-e .ll{fill:var(--tn-e)}
+.tn-a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;margin-top:22px;border-radius:var(--tn-r);font-weight:700;font-size:17px;text-decoration:none;background:var(--tn-b);color:var(--tn-bt)}
+.tn-d{background:var(--tn-f);color:var(--tn-t)}
+.tn-d .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(32px,6vw,96px)}
+.tn-d address{font-style:normal;font-weight:700;font-size:clamp(21px,2.1vw,27px);line-height:1.3;margin-top:18px}
+.tn-d .tn-n{font-size:17px;opacity:1}
+.tn-h{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+.tn-h th,.tn-h td{padding:10px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);text-align:left;font-weight:400}
+.tn-h td{text-align:right}
+.tn-h .hoy>*{font-weight:700}
+.tn-ir{justify-self:start;color:inherit;font-weight:700;font-size:17px;text-underline-offset:.25em;padding:10px 0}
+.tn a:focus-visible,.tn-ir:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.tn[hidden]{display:none}
+@media (max-width:760px){.tn-q .wrap,.tn-d .wrap{grid-template-columns:minmax(0,1fr)}}
+.tn{padding-inline:max(4vw,16px)}.tn-q{background:var(--surf)}.tn h2{font-weight:900;letter-spacing:-.03em}.tn .wrap{margin:0 auto}
+</style>
+<section class="tn tn-q" id="quienes" aria-labelledby="tn-qt"><div class="wrap"><h2 id="tn-qt"></h2><div id="tn-qp"></div></div></section>
+<section class="tn tn-r" id="resenas" aria-labelledby="tn-rt"><div class="wrap"><h2 id="tn-rt">Lo que dicen en Google</h2><p class="tn-n" id="tn-rn">Reseñas de ejemplo: en tu página van las reales.</p><ul class="tn-l" id="tn-rl"></ul><a class="tn-ir" id="tn-ra" target="_blank" rel="noopener" hidden>Ver todas en Google</a></div></section>
+<section class="tn tn-d" id="donde"><div class="wrap">
+  <div><h2>Dónde estamos</h2><address id="tn-dir"></address><p class="tn-n" id="tn-dn"></p><a class="tn-a" id="tn-map" target="_blank" rel="noopener"></a></div>
+  <div><h2>Horario</h2><table class="tn-h" id="tn-h"></table></div>
+</div></section>
+<script>
+/* ===== DATOS DEL NEGOCIO: cambiar por cliente =====
+   Reseñas: solo reales y copiadas de Google, [nombre, estrellas, texto]. Sin reseñas, dejar [] y la sección no aparece.
+   resenasLink: enlace de "Compartir" en la ficha de Google. mapa: enlace de Google Maps; vacío, se busca la dirección. */
+const NEGOCIO = {
+  demo: true, /* false al entregar: quita el aviso de reseñas de ejemplo */
+  titulo: 'Quiénes somos',
+  presentacion: ['Don Tito abre la plancha a mediodía y la cierra a las diez. La mayonesa y el ají se hacen aquí, todos los días.', 'Puedes comer en la barra, pasar a retirar o pedir delivery.'],
+  resenas: [
+    ['Javier M.', 5, 'El lomito italiano viene cargado de verdad. Pedí por WhatsApp y estaba listo cuando llegué.'],
+    ['Constanza V.', 5, 'Pedí uno sin mayo y llegó sin mayo. Parece poco, pero se agradece.'],
+    ['Héctor S.', 4, 'Muy buen churrasco. A la hora de almuerzo se llena.']
+  ],
+  resenasLink: '',
+  direccion: 'Los Aromos 230, Talca', nota: '',
+  botonMapa: 'Cómo llegar con Google Maps', mapa: '', buscar: 'Los Aromos 230, Talca, Chile',
+  horario: ['12:00 a 22:00', '12:00 a 22:00', '12:00 a 22:00', '12:00 a 22:00', '12:00 a 22:00', '12:00 a 22:00', ''] /* lunes a domingo; vacío es cerrado */
+};
+{
+  /* Pinta el negocio. Todo entra como texto, nunca como HTML. */
+  const N = NEGOCIO, g = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const NS = 'http://www.w3.org/2000/svg', link = (a, u) => { a.hidden = !/^https:\/\//i.test(u || ''); if (!a.hidden) a.href = u; };
+  g('tn-qt').textContent = N.titulo; g('tn-qp').replaceChildren(...N.presentacion.map((t) => el('p', null, t))); g('quienes').hidden = !N.presentacion.length;
+  const estrellas = (n) => { const d = el('div', 'tn-e'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', n + ' de 5 estrellas'); for (let i = 0; i < 5; i++) { const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'); s.setAttribute('viewBox', '0 0 24 24'); if (i < n) s.setAttribute('class', 'll'); p.setAttribute('d', 'M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z'); s.appendChild(p); d.appendChild(s); } return d; };
+  g('resenas').hidden = !N.resenas.length; g('tn-rn').hidden = !N.demo; link(g('tn-ra'), N.resenasLink);
+  g('tn-rl').replaceChildren(...N.resenas.map(([n, e, t]) => { const l = el('li'); l.append(estrellas(e), el('p', null, t), el('b', null, n)); return l; }));
+  g('tn-dir').textContent = N.direccion; g('tn-dn').textContent = N.nota || ''; g('tn-dn').hidden = !N.nota;
+  g('tn-map').textContent = N.botonMapa; link(g('tn-map'), N.mapa || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(N.buscar));
+  const hoy = (new Date().getDay() + 6) % 7;
+  g('tn-h').replaceChildren(...['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'].map((d, i) => { const r = el('tr', i === hoy ? 'hoy' : null), t = el('th', null, d); t.scope = 'row'; r.append(t, el('td', null, N.horario[i] || 'Cerrado')); return r; }));
+}
+</script>
+<!-- FIN TU NEGOCIO -->
+<div class="demo"><span>Sitio de muestra de Puerta Abierta. Negocio, precios y reseñas ficticios.</span><a href="../index.html#packs">Volver a Puerta Abierta</a></div>
+<a class="irped" id="irped" href="#pad"><span>Ver tu pedido</span><span id="irped-t"></span></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+  const MENU = [
+    {cat: 'Sánguches', items: [
+      {id: 'lomito', n: 'Lomito italiano', p: 6900, o: ['Marraqueta', 'Frica']},
+      {id: 'churrasco', n: 'Churrasco italiano', p: 7500, o: ['Marraqueta', 'Frica']},
+      {id: 'barros', n: 'Barros Luco', p: 7200, o: ['Marraqueta', 'Frica']},
+      {id: 'ave', n: 'Ave palta', p: 6500, o: ['Marraqueta', 'Frica']}
+    ]},
+    {cat: 'Completos', items: [
+      {id: 'italiano', n: 'Completo italiano', p: 2800, o: ['Normal', 'XL']},
+      {id: 'dinamico', n: 'Completo dinámico', p: 3200, o: ['Normal', 'XL']}
+    ]},
+    {cat: 'Acompañamientos', items: [
+      {id: 'papas', n: 'Papas fritas', p: 3000, o: ['Medianas', 'Grandes']},
+      {id: 'empanada', n: 'Empanada de queso', p: 2200, o: null}
+    ]},
+    {cat: 'Bebidas', items: [
+      {id: 'lata', n: 'Bebida en lata', p: 1500, o: ['Coca-Cola', 'Fanta', 'Sprite']},
+      {id: 'jugo', n: 'Jugo natural', p: 2500, o: ['Frutilla', 'Piña', 'Mango']}
+    ]}
+  ];
+  const UPCHARGE = {XL: 1200, Grandes: 1200};
+  const ITEMS = {};
+  MENU.forEach((c) => c.items.forEach((i) => { ITEMS[i.id] = i; }));
+  Object.keys(ITEMS).forEach((id) => { ITEMS[id].on = true; });
+  ITEMS.empanada.on = false;
+  const $ = (id) => document.getElementById(id);
+  const clp = (n) => '$' + n.toLocaleString('es-CL');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 1800); };
+  const unit = (l) => ITEMS[l.id].p + (UPCHARGE[l.opt] || 0);
+  const lineName = (l) => ITEMS[l.id].n + (l.opt ? ' (' + l.opt + ')' : '');
+
+  const cart = [{id: 'lomito', opt: 'Marraqueta', qty: 2, obs: 'uno sin mayo'}, {id: 'papas', opt: 'Medianas', qty: 1, obs: ''}];
+  const pedido = {ent: 'Retiro', hora: '13:30', dir: '', nom: '', nota: ''};
+
+  const renderMenu = () => {
+    $('menu').innerHTML = MENU.map((c) => '<h3>' + c.cat + '</h3><div class="tiles">' + c.items.map((i) => '<button type="button" class="tile" data-add="' + i.id + '"' + (i.on ? '' : ' disabled aria-label="' + i.n + ', agotado"') + '><b>' + i.n + '</b><span>' + (i.on ? clp(i.p) : 'Agotado') + '</span>' + (i.o ? '<small>' + i.o.join(', ') + '</small>' : '') + '</button>').join('') + '</div>').join('');
+  };
+
+  const renderLines = () => {
+    $('lines').innerHTML = cart.length ? cart.map((l, i) => {
+      const it = ITEMS[l.id];
+      return '<li class="ln"><span class="nm">' + it.n + '</span><span class="lt">' + clp(unit(l) * l.qty) + '</span><div class="ctrl"><div class="qty"><button type="button" data-q="-1" data-i="' + i + '" aria-label="Quitar uno">−</button><output>' + l.qty + '</output><button type="button" data-q="1" data-i="' + i + '" aria-label="Agregar uno">+</button></div>' +
+        (it.o ? '<select data-opt="' + i + '" aria-label="Opción de ' + it.n + '">' + it.o.map((o) => '<option' + (o === l.opt ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' : '<span></span>') +
+        '<input type="text" data-obs="' + i + '" value="' + esc(l.obs) + '" placeholder="Observación: sin pepinillo" aria-label="Observación de ' + it.n + '"></div></li>';
+    }).join('') : '<li class="empty">Toca un producto de la carta para agregarlo.</li>';
+  };
+
+  if ('IntersectionObserver' in window) new IntersectionObserver((e) => $('irped').classList.toggle('fuera', e[0].isIntersecting)).observe($('pad'));
+  const total = () => cart.reduce((t, l) => t + unit(l) * l.qty, 0);
+  const itemsText = () => cart.map((l) => l.qty + '× ' + lineName(l) + (l.obs ? ': ' + l.obs : '') + ' ' + clp(unit(l) * l.qty)).join('\n');
+
+  const msgCarta = () => {
+    const s = pedido;
+    const L = ['Hola Don Tito, quiero hacer un pedido:', '', itemsText(), '', 'Total: ' + clp(total())];
+    L.push(s.ent === 'Retiro' ? 'Retiro a las ' + (s.hora || '(sin hora)') : 'Delivery a ' + (s.dir || '(sin dirección)'));
+    if (s.nom) L.push('Nombre: ' + s.nom);
+    if (s.nota) L.push('Nota: ' + s.nota);
+    return L.join('\n');
+  };
+
+  const renderExtra = () => {
+    const s = pedido;
+    $('pad-extra').innerHTML = '<div class="seg" role="group" aria-label="Entrega"><button type="button" data-ent="Retiro" aria-pressed="' + (s.ent === 'Retiro') + '">Retiro</button><button type="button" data-ent="Delivery" aria-pressed="' + (s.ent === 'Delivery') + '">Delivery</button></div>' +
+        (s.ent === 'Retiro' ? '<div><label class="l" for="c-hora">Hora de retiro (formato 24 h)</label><select id="c-hora" data-st="hora">' + Array.from({length: 40}, (_, i) => { const h = 12 + Math.floor(i / 4), m = String((i % 4) * 15).padStart(2, '0'), v = String(h).padStart(2, '0') + ':' + m; return '<option value="' + v + '"' + (s.hora === v ? ' selected' : '') + '>' + v + ' h</option>'; }).join('') + '</select></div>' : '<div><label class="l" for="c-dir">Dirección</label><input type="text" id="c-dir" data-st="dir" value="' + esc(s.dir) + '" placeholder="Calle, número y comuna"></div>') +
+        '<div><label class="l" for="c-nom">Nombre</label><input type="text" id="c-nom" data-st="nom" value="' + esc(s.nom) + '" placeholder="Tu nombre" autocomplete="name"></div><div><label class="l" for="c-nota">Nota (opcional)</label><input type="text" id="c-nota" data-st="nota" value="' + esc(s.nota) + '" placeholder="Ej: pago con transferencia"></div>' +
+        '<div class="err" id="err" aria-live="polite"></div><a class="btn wa" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a><details><summary style="cursor:pointer;font-weight:700;min-height:44px;padding-top:8px">Ver cómo le llega a Don Tito</summary><div class="prev" id="prev"></div></details>';
+  };
+
+  const refresh = () => {
+    $('tot').textContent = $('irped-t').textContent = clp(total());
+    const m = msgCarta(); $('prev').textContent = m; $('send').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+    document.querySelectorAll('.ln .lt').forEach((el, i) => { const l = cart[i]; if (l) el.textContent = clp(unit(l) * l.qty); });
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-add]');
+    if (a) {
+      const it = ITEMS[a.dataset.add];
+      const opt = it.o ? it.o[0] : '';
+      const ex = cart.find((l) => l.id === it.id && l.opt === opt && !l.obs);
+      if (ex) ex.qty++; else cart.push({id: it.id, opt, qty: 1, obs: ''});
+      renderLines(); refresh(); toast('Agregado: ' + it.n);
+      return;
+    }
+    const q = e.target.closest('[data-q]');
+    if (q) {
+      const l = cart[Number(q.dataset.i)];
+      l.qty += Number(q.dataset.q);
+      if (l.qty <= 0) cart.splice(Number(q.dataset.i), 1);
+      renderLines(); refresh(); return;
+    }
+    const en = e.target.closest('[data-ent]');
+    if (en) { pedido.ent = en.dataset.ent; renderExtra(); refresh(); return; }
+    if (e.target.closest('#send')) {
+      const errs = [];
+      if (!cart.length) errs.push('agrega productos');
+      if (!pedido.nom.trim()) errs.push('escribe tu nombre');
+      if (pedido.ent === 'Delivery' && !pedido.dir.trim()) errs.push('indica la dirección');
+      if (errs.length) { e.preventDefault(); $('err').textContent = 'Falta: ' + errs.join(', ') + '.'; } else $('err').textContent = '';
+    }
+  });
+  document.addEventListener('input', (e) => {
+    const o = e.target.dataset.obs;
+    if (o !== undefined) { cart[Number(o)].obs = e.target.value; refresh(); return; }
+    const s = e.target.dataset.st;
+    if (s) { pedido[s] = e.target.value; refresh(); }
+  });
+  document.addEventListener('change', (e) => {
+    const o = e.target.dataset.opt;
+    if (o !== undefined) { cart[Number(o)].opt = e.target.value; refresh(); return; }
+    if (e.target.dataset.st) { pedido[e.target.dataset.st] = e.target.value; refresh(); }
+  });
+
+  $('intro').textContent = 'Toca un producto para agregarlo, deja tus observaciones y envíanos el pedido completo por WhatsApp.';
+  $('pad-t').textContent = 'Tu pedido';
+  renderMenu(); renderLines(); renderExtra(); refresh();
+}
+</script>
+</body>
+</html>
